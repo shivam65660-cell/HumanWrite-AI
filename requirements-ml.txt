@@ -1,0 +1,8 @@
+-r requirements.txt
+torch>=2.2
+transformers>=4.44,<5.0
+accelerate>=0.33
+scikit-learn>=1.4
+pandas>=2.2
+numpy>=1.26
+datasets>=2.19

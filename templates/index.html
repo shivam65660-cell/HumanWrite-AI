@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HumanWrite AI · Writing analysis studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark">H<span>W</span></span><span>HumanWrite <small>AI</small></span></a>
+    <div class="top-meta"><span class="local-dot"></span> LOCAL WORKSPACE <span class="top-divider">/</span> ENGLISH</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> WRITING INTELLIGENCE STUDIO</div>
+      <h1>Make every sentence<br><span>clearer and more yours.</span></h1>
+      <p class="hero-copy">Review writing patterns, inspect sentence-level signals, then improve clarity while keeping your meaning intact.</p>
+      <div class="hero-tags"><span>01 · ANALYSE</span><span>02 · REVIEW</span><span>03 · IMPROVE</span></div>
+    </section>
+
+    <section class="workspace-grid">
+      <div class="panel input-panel">
+        <div class="panel-heading">
+          <div><div class="panel-kicker">INPUT WORKSPACE</div><h2>Your document</h2></div>
+          <span class="step-chip">STEP 01</span>
+        </div>
+        <div class="input-tabs"><span class="tab-active">Paste text</span><span class="tab-separator">or</span><label class="upload-label" for="fileInput">Upload document <span>↗</span></label><input id="fileInput" type="file" accept=".txt,.docx,.pdf"></div>
+        <textarea id="sourceText" spellcheck="true" placeholder="Paste your English text here...&#10;&#10;You can also upload a TXT, DOCX or text-based PDF file."></textarea>
+        <div class="input-footer"><span id="wordCount">0 words · 0 characters</span><span class="privacy-note"><span class="lock-icon">▣</span> Processed locally</span></div>
+        <div class="action-row"><button id="analyzeBtn" class="btn-primary"><span class="btn-icon">⌕</span> Analyse writing <span class="btn-arrow">→</span></button><button id="clearBtn" class="btn-quiet">Clear</button></div>
+        <div id="statusMessage" class="status-message" role="status"></div>
+      </div>
+
+      <aside class="panel info-panel">
+        <div class="panel-kicker">HOW IT WORKS</div><h2>Three focused passes.</h2>
+        <div class="process-list">
+          <div class="process-item"><div class="process-number">01</div><div><h3>Detect patterns</h3><p>Sentence length, generic phrasing, repetition and optional local classifier predictions.</p></div></div>
+          <div class="process-item"><div class="process-number">02</div><div><h3>Understand the signal</h3><p>See the exact sentence and why it may need a closer look.</p></div></div>
+          <div class="process-item"><div class="process-number">03</div><div><h3>Improve the writing</h3><p>Make careful edits without inventing facts or changing citations.</p></div></div>
+        </div>
+        <div class="info-foot"><span class="info-icon">i</span><p>Writing patterns are not proof of AI authorship. A trained, locally configured classifier is required for AI probability estimates.</p></div>
+      </aside>
+    </section>
+
+    <section id="resultsSection" class="results-section hidden">
+      <div class="section-heading"><div><div class="panel-kicker">ANALYSIS OUTPUT</div><h2>Writing report <span class="live-pill">READY</span></h2></div><button id="improveBtn" class="btn-primary btn-small">Improve draft <span>→</span></button></div>
+      <div class="metric-grid" id="metricGrid"></div>
+      <div class="report-grid">
+        <div class="panel sentence-panel"><div class="panel-heading"><div><div class="panel-kicker">SENTENCE REVIEW</div><h2>Passage-by-passage analysis</h2></div><span class="step-chip">DETAIL</span></div><div id="sentenceList" class="sentence-list"></div></div>
+        <div class="panel classifier-panel"><div class="panel-kicker">CLASSIFIER STATUS</div><h2 id="classifierTitle">Not configured</h2><div id="classifierStatus" class="classifier-status"></div><div class="divider-line"></div><div class="panel-kicker">INTERPRETATION</div><ul id="limitationsList" class="limitations-list"></ul><div class="model-hint"><strong>Research next step</strong><p>Train a sentence classifier on licensed, labelled human and AI writing. Then set DETECTOR_MODEL_PATH in your .env file.</p></div></div>
+      </div>
+      <div class="panel improve-panel" id="improvePanel"><div class="panel-heading"><div><div class="panel-kicker">WRITING IMPROVEMENT</div><h2>Compare your draft</h2></div><span class="step-chip">STEP 02</span></div><div class="compare-grid"><div><div class="compare-label">ORIGINAL TEXT</div><pre id="originalPreview"></pre></div><div><div class="compare-label">REVISED TEXT</div><textarea id="revisedText" class="revised-editor" placeholder="Your improved draft will appear here..."></textarea></div></div><div class="improve-footer"><p id="improveMessage">The improvement engine will preserve meaning, facts and citations.</p><div class="export-actions"><button id="exportTxtBtn" class="btn-outline">Export TXT</button><button id="exportDocxBtn" class="btn-outline">Export DOCX</button></div></div></div>
+    </section>
+    <footer><span>HUMANWRITE AI <b>·</b> LOCAL MVP</span><span>Built for responsible writing analysis</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
